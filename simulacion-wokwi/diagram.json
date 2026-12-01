@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "Tu Asistente Gemini",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 35.2,
+      "left": 456.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -99.6,
+      "left": 282.2,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -42.65,
+      "left": 211.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -376.4,
+      "left": -186.4,
+      "attrs": {}
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": -112.8, "left": 126.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_sensor",
+      "top": 230,
+      "left": 120,
+      "attrs": { "color": "green", "label": "Sensor" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_salida",
+      "top": 230,
+      "left": 220,
+      "attrs": { "color": "red", "label": "Salida" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:26", "led1:A", "green", [ "h0" ] ],
+    [ "led1:C", "r1:1", "black", [ "h0" ] ],
+    [ "r1:2", "esp:GND.2", "black", [ "v0" ] ],
+    [ "esp:13", "keypad1:R1", "orange", [ "h-50", "v100" ] ],
+    [ "esp:12", "keypad1:R2", "orange", [ "h-60", "v110" ] ],
+    [ "esp:14", "keypad1:R3", "orange", [ "h-70", "v120" ] ],
+    [ "esp:32", "keypad1:R4", "orange", [ "h-80", "v130" ] ],
+    [ "esp:33", "keypad1:C1", "purple", [ "h-90", "v140" ] ],
+    [ "esp:25", "keypad1:C2", "purple", [ "h-100", "v150" ] ],
+    [ "esp:15", "keypad1:C3", "purple", [ "h-110", "v160" ] ],
+    [ "esp:4", "keypad1:C4", "purple", [ "h-120", "v170" ] ],
+    [ "esp:23", "buzzer1:2", "purple", [ "v-20", "h50" ] ],
+    [ "buzzer1:1", "esp:GND.1", "black", [ "v10", "h-40" ] ],
+    [ "esp:19", "btn_salida:2.l", "green", [ "v100", "h50" ] ],
+    [ "btn_salida:1.l", "esp:GND.2", "black", [ "h-20", "v-50" ] ],
+    [ "esp:18", "btn_sensor:2.l", "blue", [ "v80", "h-20" ] ],
+    [ "btn_sensor:1.l", "esp:GND.2", "black", [ "h-20", "v-50" ] ],
+    [
+      "lcd1:GND",
+      "esp:GND.1",
+      "black",
+      [ "h-67.2", "v105.6", "h-115.2", "v-9.6", "h0", "v-67.2" ]
+    ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-14.21", "v38.4", "h182.4", "v-105.6", "h-9.6" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-57.6", "v-67" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-48", "v-86.1", "h0", "v-19.2" ] ]
+  ],
+  "dependencies": {}
+}
